@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudentTrack – Simple Record Manager</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <!-- ── Navbar ── -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="nav-icon">&#127979;</span>
+      <span class="nav-title">StudentTrack</span>
+      <span class="nav-sub">Simple Record Manager</span>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <!-- ── Form Card ── -->
+    <div class="card" id="form-card">
+      <h2 class="section-title" id="form-heading">
+        <span class="plus-icon">+</span> Add New Student
+      </h2>
+
+      <form id="student-form" novalidate>
+        <input type="hidden" id="edit-id" value="" />
+
+        <div class="form-grid">
+          <!-- Row 1 -->
+          <div class="form-group">
+            <label for="full_name">Full Name <span class="req">*</span></label>
+            <input type="text" id="full_name" placeholder="e.g. Priya Sharma" />
+            <span class="err" id="err-full_name"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="roll_no">Roll Number <span class="req">*</span></label>
+            <input type="text" id="roll_no" placeholder="e.g. MCA-2024-012" />
+            <span class="err" id="err-roll_no"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="department">Department <span class="req">*</span></label>
+            <select id="department">
+              <option value="">-- Select --</option>
+              <option value="MCA">MCA</option>
+              <option value="BE-CS">BE-CS</option>
+              <option value="BCA">BCA</option>
+              <option value="B.Sc CS">B.Sc CS</option>
+              <option value="MBA">MBA</option>
+              <option value="Other">Other</option>
+            </select>
+            <span class="err" id="err-department"></span>
+          </div>
+
+          <!-- Row 2 -->
+          <div class="form-group">
+            <label for="email">Email <span class="req">*</span></label>
+            <input type="email" id="email" placeholder="e.g. priya@example.com" />
+            <span class="err" id="err-email"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" placeholder="e.g. 9876543210" />
+          </div>
+
+          <div class="form-group">
+            <label for="year">Year <span class="req">*</span></label>
+            <select id="year">
+              <option value="">-- Select --</option>
+              <option value="1st">1st</option>
+              <option value="2nd">2nd</option>
+              <option value="3rd">3rd</option>
+              <option value="4th">4th</option>
+            </select>
+            <span class="err" id="err-year"></span>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="submit-btn">
+            &#128190; Save Student
+          </button>
+          <button type="button" class="btn btn-secondary" id="clear-btn">
+            Clear
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- ── Toast ── -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- ── Table Card ── -->
+    <div class="card">
+      <div class="table-header">
+        <h2 class="section-title" id="record-count-title">
+          &#128203; All Students
+        </h2>
+        <div class="search-wrapper">
+          <span class="search-icon">&#128269;</span>
+          <input type="text" id="search-input" placeholder="Search..." />
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table id="students-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>NAME</th>
+              <th>ROLL NO.</th>
+              <th>DEPARTMENT</th>
+              <th>EMAIL</th>
+              <th>PHONE</th>
+              <th>YEAR</th>
+              <th>ACTIONS</th>
+            </tr>
+          </thead>
+          <tbody id="table-body">
+            <tr>
+              <td colspan="8" class="empty-row">Loading…</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div><!-- /container -->
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
